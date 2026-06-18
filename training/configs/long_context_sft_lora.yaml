@@ -1,0 +1,27 @@
+experiment_name: long_context_sft_lora
+base_model: Qwen/Qwen2.5-3B-Instruct
+dataset_path: data/curriculum_train.jsonl
+output_dir: runs/long_context_sft_lora
+method:
+  type: qlora
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+training:
+  sequence_length: 8192
+  epochs: 2
+  learning_rate: 0.0001
+  batch_size: 1
+  gradient_accumulation_steps: 32
+  gradient_checkpointing: true
+evaluation:
+  tasks:
+    - long_context_recall
+    - multi_hop_document_qa
+    - tool_result_compression
+tracked_metrics:
+  - context_recall
+  - answer_grounding
+  - avg_selected_tokens
+  - latency_proxy
+

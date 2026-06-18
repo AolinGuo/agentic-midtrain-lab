@@ -1,0 +1,32 @@
+{
+  "paths": {
+    "seed_tasks": "data/raw/tasks_seed.jsonl",
+    "long_context_docs": "data/raw/long_context_docs.jsonl",
+    "synthetic": "outputs/synthetic/trajectories.jsonl",
+    "filtered": "outputs/filtered/trajectories.filtered.jsonl",
+    "train": "outputs/train/curriculum_train.jsonl",
+    "eval": "outputs/eval/eval_summary.json",
+    "report": "outputs/reports/experiment_report.md"
+  },
+  "generation": {
+    "samples_per_seed": 2,
+    "teacher_provider": "mock",
+    "temperature": 0.4
+  },
+  "quality": {
+    "min_score": 0.72,
+    "max_near_duplicate_jaccard": 0.88
+  },
+  "curriculum": {
+    "stages": [
+      { "name": "warmup_tool_format", "max_difficulty": 2, "max_context_tokens": 1200 },
+      { "name": "multi_tool_planning", "max_difficulty": 4, "max_context_tokens": 4000 },
+      { "name": "long_context_agent", "max_difficulty": 5, "max_context_tokens": 16000 }
+    ]
+  },
+  "evaluation": {
+    "memory_budgets": [600, 1200, 2400],
+    "strategies": ["full", "sliding", "summary", "retrieval", "hybrid"]
+  }
+}
+

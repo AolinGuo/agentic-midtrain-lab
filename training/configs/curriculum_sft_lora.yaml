@@ -1,0 +1,26 @@
+experiment_name: curriculum_sft_lora
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+dataset_path: data/curriculum_train.jsonl
+output_dir: runs/curriculum_sft_lora
+method:
+  type: qlora
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+training:
+  sequence_length: 4096
+  epochs: 3
+  learning_rate: 0.00015
+  batch_size: 1
+  gradient_accumulation_steps: 16
+  curriculum_field: curriculum.stage_index
+evaluation:
+  tasks:
+    - tool_use
+    - planning
+    - long_context_recall
+ablation:
+  compare_against:
+    - agentic_sft_lora
+  hypothesis: staged samples improve format validity and reduce redundant tool calls
+

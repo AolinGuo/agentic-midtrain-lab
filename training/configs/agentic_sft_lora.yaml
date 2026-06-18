@@ -1,0 +1,28 @@
+experiment_name: agentic_sft_lora
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+dataset_path: data/curriculum_train.jsonl
+output_dir: runs/agentic_sft_lora
+method:
+  type: qlora
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+training:
+  sequence_length: 4096
+  epochs: 2
+  learning_rate: 0.0002
+  batch_size: 1
+  gradient_accumulation_steps: 16
+  warmup_ratio: 0.03
+  save_steps: 100
+evaluation:
+  tasks:
+    - tool_use
+    - planning
+    - self_refine
+tracked_metrics:
+  - tool_call_success_rate
+  - task_success_rate
+  - avg_tool_steps
+  - token_cost
+
