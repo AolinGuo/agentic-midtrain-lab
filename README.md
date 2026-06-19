@@ -1,5 +1,7 @@
 # Agentic Mid-training Simulation Lab
 
+[中文说明](README.zh-CN.md)
+
 An engineering-oriented mini-lab for building and evaluating the data flywheel behind
 agentic foundation models. The project avoids full-scale foundation model training by
 combining API teacher models, synthetic trajectories, quality filters, curriculum
@@ -117,4 +119,3 @@ tests/
 - Created remote-GPU-ready training configs for baseline agentic SFT, curriculum
   SFT, and long-context SFT, enabling controlled ablations without local model
   hosting.
-
